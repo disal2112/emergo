@@ -836,6 +836,66 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-
 /* section entrance transforms must never widen the page */
 html{overflow-x:clip}
 .sec,.marquee,.foot{overflow-x:clip}
+
+/* ================= revisi 5: true glass everywhere, contents callouts, isi control ================= */
+:root{--glass:rgba(255,236,234,.055);--glass-2:rgba(255,236,234,.1);--glass-b:rgba(255,230,228,.16);--glass-hi:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.03);
+  --gblur:blur(22px) saturate(170%) brightness(1.08)}
+/* colour behind the glass so the frosting reads */
+.sec{isolation:isolate}
+.sec::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(70vw,820px);aspect-ratio:1;border-radius:50%;filter:blur(90px);opacity:.55;
+  background:radial-gradient(circle at 35% 35%,rgba(229,56,63,.55),rgba(126,28,33,.35) 45%,transparent 70%);top:12%;left:-18%;animation:drift 22s ease-in-out infinite alternate}
+.sec:nth-of-type(even)::before{left:auto;right:-20%;top:30%;background:radial-gradient(circle at 60% 40%,rgba(242,169,59,.32),rgba(229,56,63,.3) 40%,transparent 70%);animation-duration:26s}
+.sec:nth-of-type(3n)::before{top:55%;left:20%;background:radial-gradient(circle,rgba(255,108,114,.38),rgba(80,20,40,.3) 45%,transparent 70%)}
+@keyframes drift{to{transform:translate3d(8%,-6%,0) scale(1.12)}}
+/* every card, table, chip bar and panel is frosted glass */
+.card,.tbl-wrap,.flow li,.alur li,.qa,.sim-kpi div,.vol-total,.tleaf li,.mini,.kv-card{
+  background:linear-gradient(145deg,rgba(255,240,238,.085) 0%,rgba(255,240,238,.03) 45%,rgba(255,240,238,.05) 100%)!important;
+  border:1px solid var(--glass-b)!important;backdrop-filter:var(--gblur);-webkit-backdrop-filter:var(--gblur);box-shadow:var(--glass-hi),0 24px 60px -30px rgba(0,0,0,.85)}
+.card.red{background:linear-gradient(150deg,rgba(229,56,63,.62),rgba(126,28,33,.5) 60%,rgba(60,12,16,.45))!important;border-color:rgba(255,160,160,.3)!important}
+.card::selection{background:var(--red)}
+.tbl-wrap{border-radius:var(--r2)}
+th{background:rgba(24,16,18,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav-in,.dock,.chips,.rail,.tabbar,.insp-panel,.demo-cap,.isi-ctl,.tag3d,.toast,.menu,.hover-tip,.chart-tip,.seg-tip{
+  background:linear-gradient(145deg,rgba(255,240,238,.1),rgba(255,240,238,.035))!important;border:1px solid var(--glass-b)!important;
+  backdrop-filter:var(--gblur)!important;-webkit-backdrop-filter:var(--gblur)!important;box-shadow:var(--glass-hi),0 20px 50px -24px rgba(0,0,0,.9)}
+.menu{background:rgba(10,6,8,.72)!important}
+.btn-ghost,.icon-btn,.chip:not(.on){backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);background:rgba(255,240,238,.06);border-color:var(--glass-b)}
+@media (max-width:860px){:root{--gblur:blur(14px) saturate(160%)}}
+
+/* contents callouts are information only */
+.tag3d.info{pointer-events:none;font-weight:600;font-stretch:104%;letter-spacing:.01em}
+.tag3d.info i{border-radius:50%;width:7px;height:7px}
+.leaders path{transition-delay:0s}
+.leaders path.on{stroke-dashoffset:0}
+.leaders circle{opacity:0;transition:opacity .4s var(--ease)}
+.leaders circle.on{opacity:1}
+.leaders{opacity:1!important}
+
+/* "Lihat isi" control */
+.isi-ctl{position:absolute;left:50%;top:clamp(118px,19vh,170px);z-index:6;display:flex;align-items:center;gap:4px;padding:6px;border-radius:14px;
+  opacity:0;transform:translate(-50%,-10px);pointer-events:none;transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.isi-ctl.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.isi-t{padding:0 10px 0 8px;font-size:12px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--red-tx);white-space:nowrap}
+.isi-ctl button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:transparent;color:var(--tx2);font-size:14px;font-weight:600;cursor:pointer;transition:background-color .3s,color .3s,transform .3s var(--ease)}
+.isi-ctl button:hover{background:rgba(255,255,255,.08);color:var(--tx)}
+.isi-ctl button.on{background:var(--red);color:#fff}
+.isi-ctl button:disabled{opacity:.5;cursor:progress}
+.isi-ctl .isi-x{border-left:1px solid var(--glass-b)!important;border-radius:0 10px 10px 0}
+.hero.exploded .isi-ctl{display:none}
+@media (max-width:860px){
+  .isi-ctl{top:auto;bottom:170px;max-width:calc(100% - 20px)}
+  .isi-t{display:none}
+  .isi-ctl button{padding:0 12px;font-size:13px}
+  .tag3d.info{font-size:10px;padding:3px 7px 3px 5px;min-height:20px}
+}
+
+.isi-ctl{top:auto;bottom:100px}
+@media (max-width:860px){.isi-ctl{bottom:170px}}
+
+.hero-inner{transition:opacity .5s var(--ease)}
+.hero.isi-on .hero-inner{opacity:0;pointer-events:none}
+.isi-ctl button{white-space:nowrap}
+@media (max-width:860px){.isi-ctl{bottom:176px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js"}}</script>
 </head>
@@ -884,9 +944,12 @@ html{overflow-x:clip}
   <div class="dock he" style="--i:5" role="toolbar" aria-label="Kontrol model 3D">
     <button type="button" class="dock-btn" data-action="replay" aria-label="Rakit ulang"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Rakit ulang</span></button>
     <button type="button" class="dock-btn" data-action="lid" aria-pressed="false" aria-label="Buka tutup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Buka tutup</span></button>
+    <button type="button" class="dock-btn" data-action="isi" aria-pressed="false" aria-label="Lihat isi kotak"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-9"/><path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.66 1.66 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z"/><path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13"/><path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.64 1.64 0 0 0 1.63 0z"/></svg><span>Lihat isi</span></button>
     <button type="button" class="dock-btn" data-action="demo" aria-pressed="false" aria-label="Demo cara pakai"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Demo pakai</span></button>
     <button type="button" class="dock-btn" data-action="spin" aria-pressed="true" aria-label="Putar otomatis"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Putar</span></button>
   </div>
+  <div class="isi-ctl" id="isi-ctl" role="group" aria-label="Lihat isi kotak"><span class="isi-t">Isi Kotak P3K Tipe A</span>
+    <button type="button" data-action="isi-tray" data-stage="1">Isi tray</button><button type="button" data-action="isi-under" data-stage="2">Bawah tray</button><button type="button" data-action="isi-done" class="isi-x">Selesai</button></div>
   <div class="demo-cap" id="demo-cap" aria-live="polite"><span class="dc-n"></span><span class="dc-t"></span><span class="dc-steps"><i></i><i></i><i></i><i></i><i></i></span></div>
   <p class="hint he" style="--i:6"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg><span>Seret untuk memutar. Ketuk part untuk melihat detailnya.</span></p>
   <a class="scroll-cue he" style="--i:7" href="#masalah" aria-label="Gulir ke bagian berikutnya"><i></i></a>
@@ -996,8 +1059,7 @@ html{overflow-x:clip}
     </div>
     
   </div>
-</section>
-<section class="sec" id="isi">
+</section><section class="sec" id="isi">
   <div class="wrap">
     <header class="sec-head"><p class="kicker rv"><span class="kno">06</span>Isi dan tata letak</p><h2 class="h2 rv-h">Isi punya tempat masing-masing.</h2><p class="lead rv">Tray sekat membagi ruang menjadi 5 kompartemen: satu ruang besar di tengah dan empat ruang berbentuk L di sudut. Pembagian ini menjawab keluhan utama, isi yang tidak lengkap atau kedaluwarsa (68%).</p></header>
     <div class="tray-grid">
@@ -1013,6 +1075,11 @@ html{overflow-x:clip}
         <div class="vol-total"><span>Total 5 ruang</span><b data-count>2,03 L</b></div>
       </div>
     </div>
+    <div class="grid g2 mt">
+      <div class="card pad rv"><p class="kicker">Di dalam tray</p><h3 class="h3">Perawatan luka dan pelindung diri</h3><div class="kv"><span>Kasa steril terbungkus</span><b>20</b></div><div class="kv"><span>Perban lebar 5 cm</span><b>2</b></div><div class="kv"><span>Perban lebar 10 cm</span><b>2</b></div><div class="kv"><span>Plester lebar 1,25 cm</span><b>2</b></div><div class="kv"><span>Plester cepat</span><b>10</b></div><div class="kv"><span>Kapas 25 gram</span><b>1</b></div><div class="kv"><span>Gunting</span><b>1</b></div><div class="kv"><span>Peniti</span><b>12</b></div><div class="kv"><span>Sarung tangan sekali pakai</span><b>2 pasang</b></div><div class="kv"><span>Masker</span><b>1</b></div><div class="kv"><span>Pinset</span><b>1</b></div><div class="kv"><span>Kantong plastik bersih</span><b>1</b></div></div>
+      <div class="card pad rv" style="--d:.1s"><p class="kicker">Di bawah tray</p><h3 class="h3">Perlengkapan yang lebih besar</h3><div class="kv"><span>Kain segitiga (mitela)</span><b>2</b></div><div class="kv"><span>Lampu senter</span><b>1</b></div><div class="kv"><span>Gelas untuk cuci mata</span><b>1</b></div><div class="kv"><span>Aquades 100 ml (larutan saline)</span><b>1</b></div><div class="kv"><span>Povidon iodin 60 ml</span><b>1</b></div><div class="kv"><span>Alkohol 70%</span><b>1</b></div><div class="kv"><span>Buku panduan P3K</span><b>1</b></div><div class="kv"><span>Buku catatan</span><b>1</b></div><div class="kv"><span>Daftar isi kotak</span><b>1</b></div></div>
+    </div>
+    <p class="note rv">Isi mengikuti daftar Kotak P3K Tipe A dalam Lampiran II Permenakertrans PER.15/MEN/VIII/2008. Ketuk <b>Lihat isi</b> pada model 3D untuk melihat letaknya.</p>
     <div class="card pad rv mt"><h3 class="h3">Saran menata isi </h3>
       <ul class="ticks"><li>Satu jenis perlengkapan per ruang agar kekurangan langsung terlihat.</li><li>Ruang tengah untuk benda yang paling besar.</li><li>Cek tanggal kedaluwarsa setiap kali kotak dibuka.</li></ul></div>
     
@@ -1715,6 +1782,8 @@ html{overflow-x:clip}
   var heroBtn = $('.hero-cta [data-action="explode"] span');
   document.addEventListener('emergo:state', function (e) {
     var s = e.detail;
+    var ctl = document.getElementById('isi-ctl');
+    if (ctl) { ctl.classList.toggle('show', !!s.isi && !s.demo); $$('[data-stage]', ctl).forEach(function (b) { b.classList.toggle('on', Math.abs(s.isi) === +b.dataset.stage); b.disabled = s.isi < 0; }); }
     $$('.dock-btn').forEach(function (b) {
       var a = b.dataset.action;
       if (a in s) b.setAttribute('aria-pressed', String(!!s[a]));
@@ -2120,7 +2189,7 @@ function updateGhosts(active) {
 const FX = [];
 const ringMatBase = new THREE.MeshBasicMaterial({ color: 0xff5a62, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
 const dustTex = radialTex([[0, 'rgba(255,255,255,1)'], [0.4, 'rgba(255,180,170,.6)'], [1, 'rgba(255,120,110,0)']]);
-const R = { yaw: -0.62, pitch: 0.26, dist: 1, ty: 150, spinV: 0, yawV: 0, lift: 0, shake: 0, squash: 0 };
+const R = { yaw: -0.62, pitch: 0.26, dist: 1, ty: 150, tx: 0, spinV: 0, yawV: 0, lift: 0, shake: 0, squash: 0 };
 function shockwave(power = 1) {
   if (reduce) return;
   R.shake = Math.max(R.shake, 9 * power);
@@ -2162,42 +2231,95 @@ function stepFX(dt) {
 
 prog(0.85);
 
-/* ---------- exploded labels ---------- */
-const LBL = {};
-D.order.forEach((code, i) => {
-  const p = D.parts[code], b = document.createElement('button');
-  b.type = 'button'; b.className = 'tag3d'; b.dataset.code = code; b.style.transitionDelay = (i * 0.03) + 's';
-  b.innerHTML = '<i></i><span></span>'; b.firstChild.style.background = p.hex;
-  b.lastChild.textContent = code === 'L' ? 'Latch' : code === 'T' ? 'Tali' : code;
-  b.setAttribute('aria-label', p.name + ', lihat detail'); b.tabIndex = -1;
-  b.addEventListener('click', () => inspectFromHero(code));
-  labelsEl.appendChild(b); LBL[code] = b;
-});
+/* ---------- contents: Kotak P3K Tipe A (Permenakertrans PER.15/MEN/VIII/2008, Lampiran II) ----------
+   Small first-aid items sit in the tray compartments, larger items in the body cavity under the tray.
+   Sizes are typical retail sizes, chosen to fit the 60 mm deep compartments and the 310 x 160 x 115 mm cavity. */
+const mStd = (hex, rough = 0.7, ex = {}) => new THREE.MeshStandardMaterial({ color: new THREE.Color(hex), roughness: rough, metalness: 0, envMapIntensity: 0.75, ...ex });
+const MI = {
+  gauze: mStd('#fbfaf6', 0.95), white: mStd('#efedea', 0.6), cream: mStd('#e8dcc3', 0.75), blue: mStd('#4f86d6', 0.5), lblue: mStd('#a7c7ea', 0.6),
+  red: mStd('#c8343b', 0.45), dark: mStd('#26262a', 0.5), black: mStd('#141416', 0.35), cap: mStd('#f4f4f2', 0.4), redCap: mStd('#b52a2f', 0.4),
+  amber: new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#6e3412'), roughness: 0.12, clearcoat: 1, envMapIntensity: 1 }),
+  clear: new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#d7e8f3'), roughness: 0.08, clearcoat: 1, transparent: true, opacity: 0.78, envMapIntensity: 1.2 }),
+  bag: new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#eef3f6'), roughness: 0.3, transparent: true, opacity: 0.55 }),
+};
+const bx = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+const cyl = (r, h, m, seg = 28) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), m);
+const grp = (...ms) => { const g = new THREE.Group(); ms.forEach((m) => g.add(m)); return g; };
+const lay = (m, axis) => { if (axis === 'x') m.rotation.z = Math.PI / 2; if (axis === 'z') m.rotation.x = Math.PI / 2; return m; };
+const P = (m, x, y, z) => { m.position.set(x, y, z); return m; };
+function rollItem(r, w, m, axis) { const g = grp(cyl(r, w, m), P(cyl(r * 0.32, w + 0.6, MI.dark, 16), 0, 0, 0)); if (axis) lay(g, axis); return g; }
+function bottle(r, h, body, cap) { return grp(P(cyl(r, h * 0.78, body), 0, -h * 0.11, 0), P(new THREE.Mesh(new THREE.CylinderGeometry(r * 0.55, r, h * 0.12, 24), body), 0, h * 0.34, 0), P(cyl(r * 0.5, h * 0.12, cap, 20), 0, h * 0.45, 0)); }
+function scissors() {
+  const g = grp(P(bx(70, 2.4, 7, steel), 32, 0, 0));
+  for (const s of [-1, 1]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(7, 2, 10, 24), MI.red); ring.rotation.x = Math.PI / 2; ring.position.set(-14, 0, s * 4.5); g.add(ring); }
+  return g;
+}
+const trayItems = new THREE.Group(); trayItems.userData.contents = true; units.get('D').obj.add(trayItems);
+const underItems = new THREE.Group(); underItems.userData.contents = true; model.add(underItems);
+const FL = -25, CAV = 50.6; // tray floor (tray-local) and cavity floor (model)
+const CONT = { tray: [], under: [] };
+const put = (set, parent, text, obj, x, y, z) => { obj.position.set(x, y, z); parent.add(obj); CONT[set].push({ key: set + CONT[set].length, text, obj }); };
+// tray: centre compartment 160 x 80, four L compartments (block 55 x 45 + strip 140 x 20), 60 mm deep
+put('tray', trayItems, 'Perban 10 cm ×2', grp(P(rollItem(19, 100, MI.gauze, 'x'), 0, 0, -20), P(rollItem(19, 100, MI.gauze, 'x'), 0, 0, 20)), -28, FL + 19.5, 0);
+put('tray', trayItems, 'Perban 5 cm ×2', grp(P(rollItem(16, 50, MI.gauze), 0, 0, -20), P(rollItem(16, 50, MI.gauze), 0, 0, 20)), 38, FL + 25, 0);
+put('tray', trayItems, 'Plester 1,25 cm ×2', grp(P(rollItem(11, 13, MI.cream), 0, 0, -20), P(rollItem(11, 13, MI.cream), 0, 0, 20)), 67, FL + 6.5, 0);
+put('tray', trayItems, 'Kasa steril ×20', grp(...Array.from({ length: 6 }, (_, i) => P(bx(50, 4.6, 40, i % 2 ? MI.white : MI.gauze), 0, i * 5, 0))), -117.5, FL + 2.5, -27.5);
+put('tray', trayItems, 'Pinset', grp(P(bx(118, 2, 5, steel), 0, 0, -1.6), P(bx(118, 2, 5, steel), 0, 0.8, 1.6)), -75, FL + 2, -60);
+put('tray', trayItems, 'Plester cepat ×10', grp(bx(50, 24, 40, MI.white), P(bx(50.4, 6, 40.4, MI.red), 0, 4, 0)), 117.5, FL + 12, -27.5);
+put('tray', trayItems, 'Gunting', scissors(), 75, FL + 2, -60);
+put('tray', trayItems, 'Kapas 25 g', grp(bx(48, 30, 38, MI.gauze), P(new THREE.Mesh(new THREE.SphereGeometry(20, 20, 14), MI.gauze), 0, 10, 0)), -117.5, FL + 15, 27.5);
+put('tray', trayItems, 'Peniti ×12', grp(bx(70, 2, 15, MI.white), ...Array.from({ length: 6 }, (_, i) => P(lay(cyl(0.7, 26, steel, 8), 'z'), -25 + i * 10, 1.6, 0))), -75, FL + 1, 60);
+put('tray', trayItems, 'Sarung tangan ×2 pasang', bx(48, 16, 40, MI.blue), 117.5, FL + 8, 27.5);
+put('tray', trayItems, 'Masker', bx(46, 7, 36, MI.lblue), 117.5, FL + 19.5, 27.5);
+put('tray', trayItems, 'Kantong plastik bersih', bx(118, 5, 15, MI.bag), 75, FL + 2.5, 60);
+// under the tray: cavity 310 x 160, about 115 mm high
+put('under', underItems, 'Buku panduan P3K', grp(bx(148, 6, 105, MI.red), P(bx(146, 6.2, 103, MI.white), 1.5, 0, 0)), -76, CAV + 3, -22);
+put('under', underItems, 'Buku catatan', bx(148, 5, 105, MI.dark), -76, CAV + 8.5, -22);
+put('under', underItems, 'Kain segitiga (mitela) ×2', grp(bx(120, 17, 80, MI.lblue), P(bx(120, 17, 80, MI.white), 0, 17.5, 0)), -80, CAV + 20, -30);
+put('under', underItems, 'Lampu senter', grp(lay(cyl(15, 122, MI.black), 'x'), P(lay(cyl(18, 28, MI.redCap), 'x'), 74, 0, 0)), -78, CAV + 18, 60);
+put('under', underItems, 'Aquades 100 ml', bottle(21, 100, MI.clear, MI.cap), 30, CAV + 50, 52);
+put('under', underItems, 'Povidon iodin 60 ml', bottle(17, 86, MI.amber, MI.cap), 78, CAV + 43, 56);
+put('under', underItems, 'Alkohol 70%', bottle(21, 100, MI.white, MI.redCap), 126, CAV + 50, 52);
+put('under', underItems, 'Gelas cuci mata', new THREE.Mesh(new THREE.CylinderGeometry(18, 14, 38, 28, 1, true), MI.lblue), 40, CAV + 19, -50);
+put('under', underItems, 'Daftar isi kotak', bx(95, 2, 64, MI.white), 104, CAV + 1, -40);
+[trayItems, underItems].forEach((g) => g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }));
 
-/* ---------- exploded view callouts: labels pulled out to two columns with thin leader lines ---------- */
+/* ---------- callouts: labels pulled out to two columns with thin leader lines (parts and contents) ---------- */
 const SVGNS = 'http://www.w3.org/2000/svg';
 const leadSvg = document.createElementNS(SVGNS, 'svg'); leadSvg.setAttribute('class', 'leaders'); leadSvg.setAttribute('aria-hidden', 'true');
 labelsEl.prepend(leadSvg);
-const LEAD = {};
-D.order.forEach((code) => {
-  const p = document.createElementNS(SVGNS, 'path'); p.setAttribute('pathLength', '1');
-  const d = document.createElementNS(SVGNS, 'circle'); d.setAttribute('r', '3.2');
-  leadSvg.append(p, d); LEAD[code] = { p, d };
-});
+function makeSet(entries) {
+  return entries.map((en, i) => {
+    const b = document.createElement(en.click ? 'button' : 'div');
+    b.className = 'tag3d' + (en.click ? '' : ' info');
+    if (en.click) { b.type = 'button'; b.tabIndex = -1; b.addEventListener('click', en.click); b.setAttribute('aria-label', en.aria || en.text); }
+    b.style.transitionDelay = (i * 0.03) + 's';
+    b.innerHTML = '<i></i><span></span>'; b.firstChild.style.background = en.hex || '#ff6c72'; b.lastChild.textContent = en.text;
+    const p = document.createElementNS(SVGNS, 'path'); p.setAttribute('pathLength', '1'); p.style.transitionDelay = (i * 0.03) + 's';
+    const d = document.createElementNS(SVGNS, 'circle'); d.setAttribute('r', '3.2');
+    leadSvg.append(p, d); labelsEl.appendChild(b);
+    return { ...en, b, p, d };
+  });
+}
+const PARTSET = makeSet(D.order.map((code) => ({ key: code, text: code === 'L' ? 'Latch' : code === 'T' ? 'Tali' : code, hex: D.parts[code].hex,
+  aria: D.parts[code].name + ', lihat detail', click: () => inspectFromHero(code), obj: () => { const u = units.get(code); return code === 'E' ? u.part : u.obj; }, dy: code === 'T' ? 40 : 0 })));
+const TRAYSET = makeSet(CONT.tray.map((c) => ({ ...c, obj: () => c.obj })));
+const UNDERSET = makeSet(CONT.under.map((c) => ({ ...c, obj: () => c.obj })));
 const _a = V3();
-function layoutCallouts() {
+function layoutSet(set, show) {
+  if (!show) { if (set.shown) { set.forEach((s) => { s.b.classList.remove('show'); s.p.classList.remove('on'); s.d.classList.remove('on'); s.b.tabIndex = -1; }); set.shown = false; } return; }
   const cr = renderer.domElement.getBoundingClientRect(), hr = hero.getBoundingClientRect();
   const W = hr.width, Hh = hr.height, pts = [];
-  units.forEach((u) => {
-    box3.setFromObject(u.code === 'E' ? u.part : u.obj); box3.getCenter(_a);
-    if (u.code === 'T') _a.y += 40;
-    _a.project(camera);
-    pts.push({ code: u.code, x: cr.left - hr.left + (_a.x + 1) / 2 * cr.width, y: cr.top - hr.top + (1 - _a.y) / 2 * cr.height });
+  set.forEach((s) => {
+    box3.setFromObject(s.obj()); box3.getCenter(_a); _a.y += s.dy || 0; _a.project(camera);
+    pts.push({ s, x: cr.left - hr.left + (_a.x + 1) / 2 * cr.width, y: cr.top - hr.top + (1 - _a.y) / 2 * cr.height });
   });
-  const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+  const mob = isMobile(), cx = pts.reduce((a, p) => a + p.x, 0) / pts.length;
   const reach = Math.max(...pts.map((p) => Math.abs(p.x - cx)));
-  const gap = isMobile() ? 18 : 64, colL = Math.max(isMobile() ? 54 : 110, cx - reach - gap), colR = Math.min(W - (isMobile() ? 54 : 110), cx + reach + gap);
-  const minY = isMobile() ? 120 : 150, maxY = Hh - (isMobile() ? 190 : 130), step = isMobile() ? 24 : 30;
+  let wL = 0, wR = 0;
+  pts.forEach((p) => { const w = p.s.b.offsetWidth || 80; if (p.x < cx) wL = Math.max(wL, w); else wR = Math.max(wR, w); });
+  const gap = mob ? 16 : 64, colL = Math.max(wL + (mob ? 6 : 24), cx - reach - gap), colR = Math.min(W - wR - (mob ? 6 : 24), cx + reach + gap);
+  const minY = mob ? 110 : 140, maxY = Hh - (mob ? 200 : 130), step = mob ? 25 : 31;
   for (const side of ['L', 'R']) {
     const g = pts.filter((p) => (side === 'L' ? p.x < cx : p.x >= cx)).sort((a, b) => a.y - b.y);
     let y = minY;
@@ -2206,20 +2328,27 @@ function layoutCallouts() {
     if (over > 0) g.forEach((p) => { p.ly -= over; });
     for (let i = g.length - 2; i >= 0; i--) if (g[i].ly > g[i + 1].ly - step) g[i].ly = g[i + 1].ly - step;
     g.forEach((p) => {
-      const lx = side === 'L' ? colL : colR, ex = side === 'L' ? lx + 22 : lx - 22;
-      const b = LBL[p.code], l = LEAD[p.code];
-      b.classList.toggle('l', side === 'L');
-      b.style.setProperty('--x', lx.toFixed(1) + 'px'); b.style.setProperty('--y', p.ly.toFixed(1) + 'px');
-      l.p.setAttribute('d', `M${p.x.toFixed(1)} ${p.y.toFixed(1)} L${ex.toFixed(1)} ${p.ly.toFixed(1)} L${(side === 'L' ? lx + 4 : lx - 4).toFixed(1)} ${p.ly.toFixed(1)}`);
-      l.d.setAttribute('cx', p.x.toFixed(1)); l.d.setAttribute('cy', p.y.toFixed(1));
+      const lx = side === 'L' ? colL : colR, ex = side === 'L' ? lx + 22 : lx - 22, s = p.s;
+      s.b.classList.toggle('l', side === 'L');
+      s.b.style.setProperty('--x', lx.toFixed(1) + 'px'); s.b.style.setProperty('--y', p.ly.toFixed(1) + 'px');
+      s.p.setAttribute('d', `M${p.x.toFixed(1)} ${p.y.toFixed(1)} L${ex.toFixed(1)} ${p.ly.toFixed(1)} L${(side === 'L' ? lx + 4 : lx - 4).toFixed(1)} ${p.ly.toFixed(1)}`);
+      s.d.setAttribute('cx', p.x.toFixed(1)); s.d.setAttribute('cy', p.y.toFixed(1));
     });
   }
+  if (!set.shown) { set.forEach((s) => { s.b.classList.add('show'); s.p.classList.add('on'); s.d.classList.add('on'); if (s.click) s.b.tabIndex = 0; }); set.shown = true; }
 }
+/* tray path when lifted out: up, sideways, then down onto the table next to the box */
+const clamp01 = (x) => Math.min(Math.max(x, 0), 1);
+function trayPath(p, out) {
+  const a = clamp01(p / 0.3), b = clamp01((p - 0.3) / 0.45), c = clamp01((p - 0.75) / 0.25);
+  return out.set(520 * E.inOutCubic(b), 150 * E.outCubic(a) - (150 + 169.2) * E.inOutCubic(c), 30 * E.inOutCubic(b));
+}
+const _tp = V3();
 /* ---------- state ---------- */
-const S = { lid: 0, lever: 0, bail: 0, tray: 0, demo: false, explode: false, lidOpen: false, spin: !reduce, intro: false, moving: 0 };
+const S = { lid: 0, lever: 0, bail: 0, tray: 0, demo: false, isi: 0, explode: false, lidOpen: false, spin: !reduce, intro: false, moving: 0 };
 const LID_MAX = 1.86;
 const ORDER = ['C', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'D', 'E', 'L', 'T'];
-function emitState() { document.dispatchEvent(new CustomEvent('emergo:state', { detail: { lid: S.lidOpen, explode: S.explode, spin: S.spin, demo: S.demo } })); }
+function emitState() { hero.classList.toggle('isi-on', !!S.isi); document.dispatchEvent(new CustomEvent('emergo:state', { detail: { lid: S.lidOpen, explode: S.explode, spin: S.spin, demo: S.demo, isi: S.isi } })); }
 function moving(on) { S.moving += on ? 1 : -1; }
 spinner.rotation.y = R.yaw;
 
@@ -2272,7 +2401,6 @@ function setExplode(on) {
     tween(u, 'e', on ? 1 : 0, on ? 1.25 : 0.95, { delay: d, ease: on ? E.outQuint : E.inQuart, done: () => { moving(false); if (!on) land(u); if (--left === 0 && !on) shockwave(0.85); } });
   });
   tween(R, 'lift', on ? 1 : 0, 1.4, { ease: E.inOutCubic });
-  Object.values(LBL).forEach((b) => { b.tabIndex = on ? 0 : -1; });
   emitState();
 }
 /* ---------- usage demo (hero feature): the five steps of using EMERGO ---------- */
@@ -2280,31 +2408,69 @@ const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
 const tw = (obj, key, to, dur, o = {}) => new Promise((r) => tween(obj, key, to, dur, { ...o, done: r }));
 const caption = (n, text) => document.dispatchEvent(new CustomEvent('emergo:caption', { detail: { n, text } }));
 let demoRun = 0;
-async function demo() {
-  const run = ++demoRun;
-  const alive = () => run === demoRun;
+async function openBox() {
   if (S.explode) { setExplode(false); await wait(1500); }
-  if (S.lidOpen) { setLid(false); await wait(2200); }
-  S.demo = true; emitState();
+  if (!S.lidOpen) {
+    S.lidOpen = true; emitState();
+    await tw(S, 'lever', 1, 0.75, { ease: E.inOutCubic }); await tw(S, 'bail', 1, 0.55, { ease: E.inOutCubic });
+    await tw(S, 'lid', 1, 1.35, { ease: E.inOutCubic });
+  }
+}
+async function closeBox() {
+  if (S.tray > 0) { await tw(S, 'tray', 0, 1.4, { ease: E.inOutCubic }); thud(0.35); }
+  if (S.lid > 0) { await tw(S, 'lid', 0, 1.05, { ease: E.inCubic }); thud(0.8); }
+  S.lidOpen = false; emitState();
+  await tw(S, 'bail', 0, 0.5, { ease: E.inOutCubic }); await tw(S, 'lever', 0, 0.55, { ease: E.inCubic }); thud(0.45);
+}
+function faceFront(pitch, dist, ty, tx) {
   const turn = ((spinner.rotation.y % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
   spinner.rotation.y = turn; R.yawV = 0;
-  tween(spinner.rotation, 'y', -0.35, 1.2, { ease: E.inOutCubic });
-  tween(R, 'pitch', 0.42, 1.2, { ease: E.inOutCubic });
+  tween(spinner.rotation, 'y', -0.32, 1.2, { ease: E.inOutCubic });
+  tween(R, 'pitch', pitch, 1.3, { ease: E.inOutCubic }); tween(R, 'dist', dist, 1.3, { ease: E.inOutCubic });
+  tween(R, 'ty', ty, 1.3, { ease: E.inOutCubic }); tween(R, 'tx', tx, 1.3, { ease: E.inOutCubic });
+}
+const restView = () => faceFront(0.26, 1, 150, 0);
+async function demo() {
+  const run = ++demoRun, alive = () => run === demoRun;
+  S.isi = 0; S.demo = true; emitState();
+  if (S.explode) { setExplode(false); await wait(1500); }
+  if (S.lidOpen || S.tray > 0) await closeBox();
+  faceFront(0.45, 1, 150, 0);
   await wait(900); if (!alive()) return;
   caption(1, 'Buka latch: angkat tuas ke atas, kawat mengendur dan lepas dari pengait');
   await tw(S, 'lever', 1, 0.8, { ease: E.inOutCubic }); await tw(S, 'bail', 1, 0.6, { ease: E.inOutCubic }); if (!alive()) return;
-  caption(2, 'Angkat tutup: tutup berengsel di belakang, terbuka penuh');
-  S.lidOpen = true; emitState();
+  caption(2, 'Angkat tutup: obat dan alat perawatan luka tertata di tray');
+  S.lidOpen = true; emitState(); faceFront(0.95, 0.92, 120, 0);
   await tw(S, 'lid', 1, 1.4, { ease: E.inOutCubic }); if (!alive()) return;
-  caption(3, 'Ambil isi: tray sekat terangkat sebagai satu unit, 5 kompartemen langsung terlihat');
-  await tw(S, 'tray', 1, 1.0, { ease: E.outCubic }); await wait(1700); if (!alive()) return;
-  await tw(S, 'tray', 0, 0.8, { ease: E.inCubic }); thud(0.35); if (!alive()) return;
-  caption(4, 'Tutup kembali: tutup turun menutup badan');
-  await tw(S, 'lid', 0, 1.1, { ease: E.inCubic }); thud(0.8); S.lidOpen = false; emitState(); if (!alive()) return;
+  S.isi = 1; emitState(); await wait(3200); if (!alive()) return;
+  caption(3, 'Angkat tray: perlengkapan yang lebih besar tersimpan di bawahnya');
+  S.isi = 0; emitState(); faceFront(1.08, 1.3, 95, 215);
+  await tw(S, 'tray', 1, 1.8, { ease: E.inOutCubic }); thud(0.3); if (!alive()) return;
+  S.isi = 2; emitState(); await wait(3400); if (!alive()) return;
+  caption(4, 'Kembalikan tray dan tutup: semua kembali ke tempatnya');
+  S.isi = 0; emitState(); faceFront(0.45, 1, 150, 0);
+  await tw(S, 'tray', 0, 1.5, { ease: E.inOutCubic }); thud(0.35); if (!alive()) return;
+  await tw(S, 'lid', 0, 1.05, { ease: E.inCubic }); thud(0.8); S.lidOpen = false; emitState(); if (!alive()) return;
   caption(5, 'Kunci latch: kaitkan kawat, lalu tekan tuas dari atas ke bawah');
   await tw(S, 'bail', 0, 0.55, { ease: E.inOutCubic }); await tw(S, 'lever', 0, 0.6, { ease: E.inCubic }); thud(0.5);
   await wait(1200); if (!alive()) return;
-  caption(0, ''); S.demo = false; tween(R, 'pitch', 0.26, 1, { ease: E.inOutCubic }); emitState();
+  caption(0, ''); S.demo = false; restView(); emitState();
+}
+/* ---------- "Lihat isi": open the box, read the tray, lift the tray to see underneath ---------- */
+async function isi(stage) {
+  const run = ++demoRun, alive = () => run === demoRun;
+  S.demo = false; caption(0, '');
+  if (stage === 0) { S.isi = 0; emitState(); restView(); await closeBox(); return; }
+  if (!S.isi) { S.isi = -1; emitState(); faceFront(0.95, 0.92, 120, 0); await openBox(); if (!alive()) return; }
+  if (stage === 1) {
+    S.isi = -1; emitState(); faceFront(0.95, 0.92, 120, 0);
+    if (S.tray > 0) { await tw(S, 'tray', 0, 1.5, { ease: E.inOutCubic }); thud(0.35); }
+    if (alive()) { S.isi = 1; emitState(); }
+  } else {
+    S.isi = -2; emitState(); faceFront(1.08, 1.3, 95, 215);
+    await tw(S, 'tray', 1, 1.8, { ease: E.inOutCubic }); thud(0.3);
+    if (alive()) { S.isi = 2; emitState(); }
+  }
 }window.EMERGO3D_internal = { units, spinner, R, S };
 
 /* ---------- camera framing: model centred, word layer behind ---------- */
@@ -2426,6 +2592,7 @@ function ensureInsp() {
 function cloneFor(code, withDims) {
   const u = units.get(code), src = code === 'E' ? u.part : u.obj;
   const c = src.clone(true);
+  const drop = []; c.traverse((o) => { if (o.userData.contents) drop.push(o); }); drop.forEach((o) => o.parent.remove(o));
   c.position.set(0, 0, 0); c.quaternion.identity(); c.scale.set(1, 1, 1); c.visible = true;
   const holder = new THREE.Group(), inner = new THREE.Group();
   inner.add(c); holder.add(inner); c.updateMatrixWorld(true);
@@ -2628,8 +2795,8 @@ function update(dt) {
     qI.slerpQuaternions(u.flyQ, u.baseQ, E.outCubic(u.a));
     if (u.code === 'E') u.obj.quaternion.copy(qI).multiply(qLid); else u.obj.quaternion.copy(qI);
     u.obj.scale.setScalar(0.55 + 0.45 * E.outCubic(u.a));
-    if (u.code === 'D') u.obj.position.y += S.tray * 95;
-    const target = u.code === hoverCode || (u.code === 'D' && S.tray > 0.5) ? 1 : 0;
+    if (u.code === 'D' && S.tray > 0) u.obj.position.add(trayPath(S.tray, _tp));
+    const target = u.code === hoverCode ? 1 : 0;
     u.h += (target - u.h) * Math.min(dt * 10, 1);
     for (const m of u.mats) m.emissive.setRGB(0.29 * u.h, 0.07 * u.h, 0.08 * u.h);
   });
@@ -2640,7 +2807,7 @@ function update(dt) {
   model.scale.set(1 + R.squash * 0.5, 1 - R.squash, 1 + R.squash * 0.5);
 
   const scroll = window.emergoHeroScroll || 0, inspOpen = !!I;
-  const want = (S.spin && !drag && !hoverCode && !inspOpen && !S.intro && !S.demo) ? (S.explode ? 0.07 : 0.24) : 0;
+  const want = (S.spin && !drag && !hoverCode && !inspOpen && !S.intro && !S.demo && !S.isi) ? (S.explode ? 0.07 : 0.24) : 0;
   R.spinV += (want - R.spinV) * Math.min(dt * 2, 1);
   if (!drag) { R.yawV *= Math.pow(0.04, dt); spinner.rotation.y += R.yawV; }
   if (S.intro) spinner.rotation.y = R.yaw;
@@ -2649,8 +2816,8 @@ function update(dt) {
   const dist = fitDist(rad) * R.dist * (1 + scroll * 0.18);
   const ty = (R.ty + R.lift * 210) * (1 - scroll * 0.12);
   const ph = R.pitch + scroll * 0.22;
-  camera.position.set(0, ty + Math.sin(ph) * dist, Math.cos(ph) * dist);
-  camera.lookAt(0, ty, 0);
+  camera.position.set(R.tx, ty + Math.sin(ph) * dist, Math.cos(ph) * dist);
+  camera.lookAt(R.tx, ty, 0);
   if (R.shake > 0.05) {
     camera.position.x += (Math.random() - 0.5) * R.shake * 2; camera.position.y += (Math.random() - 0.5) * R.shake * 2;
     R.shake *= Math.pow(0.0015, dt);
@@ -2660,10 +2827,11 @@ function update(dt) {
 
   if (pointerInside && lastPointer && !drag && !inspOpen && !S.intro && heroOn) setHover(pick(lastPointer.clientX, lastPointer.clientY));
 
-  const showL = R.lift > 0.7 && !inspOpen && heroOn;
-  if (R.lift > 0.02 && heroOn) layoutCallouts();
-  leadSvg.classList.toggle('show', showL);
-  for (const k in LBL) LBL[k].classList.toggle('show', showL);
+  const live = !inspOpen && heroOn;
+  layoutSet(PARTSET, live && R.lift > 0.7);
+  layoutSet(TRAYSET, live && S.isi === 1 && S.lid > 0.97);
+  layoutSet(UNDERSET, live && S.isi === 2 && S.tray > 0.98);
+  const showC = !S.intro && R.lift < 0.02; trayItems.visible = showC; underItems.visible = showC && (S.lid > 0.02 || S.tray > 0.01);
   if (hoverCode && lastPointer) {
     const hr = hero.getBoundingClientRect();
     tipEl.style.setProperty('--x', (lastPointer.clientX - hr.left + 18) + 'px');
@@ -2706,10 +2874,14 @@ window.EMERGO3D = {
   open, close, swap, reset: resetView,
   action(a) {
     if (a === 'replay') { if (S.explode) { S.explode = false; units.forEach((u) => { u.e = 0; }); R.lift = 0; } intro(); }
-    if (a === 'lid') { demoRun++; S.demo = false; caption(0, ''); setLid(!S.lidOpen); }
-    if (a === 'explode') { demoRun++; S.demo = false; caption(0, ''); setExplode(!S.explode); }
+    if (a === 'lid') { demoRun++; S.demo = false; caption(0, ''); if (S.isi || S.tray > 0) { S.isi = 0; emitState(); restView(); closeBox(); } else setLid(!S.lidOpen); }
+    if (a === 'explode') { demoRun++; S.demo = false; caption(0, ''); if (S.isi || S.tray > 0) { S.isi = 0; emitState(); restView(); closeBox().then(() => setExplode(true)); } else setExplode(!S.explode); }
     if (a === 'spin') { S.spin = !S.spin; emitState(); }
-    if (a === 'demo') { if (S.demo) { demoRun++; S.demo = false; caption(0, ''); emitState(); } else demo(); }
+    if (a === 'demo') { if (S.demo) { demoRun++; S.demo = false; caption(0, ''); restView(); emitState(); } else demo(); }
+    if (a === 'isi') isi(S.isi ? 0 : 1);
+    if (a === 'isi-tray') isi(1);
+    if (a === 'isi-under') isi(2);
+    if (a === 'isi-done') isi(0);
   },
 };
 emitState();
